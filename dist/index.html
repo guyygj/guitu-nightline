@@ -1,0 +1,1041 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F4F0E5">
+  <meta name="description" content="归途 NIGHTLINE — 只在夜里工作的智能领航。一个可以玩的原创互动恐怖网页。">
+  <title>归途 NIGHTLINE · 夜再深，也把你送回家</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2317251F'/%3E%3Cpath d='M18 46V25a11 11 0 0 1 11-11h8' fill='none' stroke='%23F4C94E' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='m34 7 10 7-10 7' fill='none' stroke='%23F4C94E' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='18' cy='48' r='5' fill='%23236952'/%3E%3C/svg%3E">
+  <script type="module" crossorigin src="./assets/index-CX0QDY24.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DZ2WCQ3Z.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <!-- atmosphere overlays -->
+  <canvas id="grain" width="240" height="135" aria-hidden="true"></canvas>
+  <div class="vignette" id="vignette" aria-hidden="true"></div>
+  <div class="scanlines" id="scanlines" aria-hidden="true"></div>
+  <div id="whisper" aria-hidden="true"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" aria-label="打开或关闭夜间电台">
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span id="soundLabel">夜间电台 · 关</span>
+  </button>
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="归途 NIGHTLINE 首页">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="12" fill="var(--brand)"/>
+          <path d="M12 29V18a8 8 0 0 1 8-8h4" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/>
+          <path d="m20 6 7 4.5-7 4.5" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="12" cy="30" r="3" fill="var(--bg)"/>
+        </svg>
+        <span class="brand-word">归途</span>
+        <span class="brand-latin">NIGHTLINE</span>
+      </a>
+      <nav class="main-nav" aria-label="页面导航">
+        <a href="#why">为什么是归途</a>
+        <a href="#cabin">车内影像</a>
+        <a href="#voices">深夜乘客</a>
+        <a href="#faq">常见问题</a>
+      </nav>
+      <div class="distance-tag" id="distanceTag">
+        <i aria-hidden="true"></i>
+        <span id="distanceText">距家 3.8 km</span>
+      </div>
+    </div>
+    <div class="journey-rail" aria-hidden="true">
+      <div class="journey-fill" id="journeyFill"></div>
+      <div class="journey-car" id="journeyCar">
+        <svg viewBox="0 0 24 24"><path d="M3 15.5 5 9.5h14l2 6v3.5h-2.2a2.5 2.5 0 0 1-4.8 0H10a2.5 2.5 0 0 1-4.8 0H3z" fill="currentColor"/><circle cx="7.6" cy="18.2" r="1.3" fill="var(--bg)"/><circle cx="16.4" cy="18.2" r="1.3" fill="var(--bg)"/><path d="M7 11.5h10" stroke="var(--bg)" stroke-width="1.4"/></svg>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 01 · HERO -->
+    <section class="section hero" id="top" data-bg="#F4F0E5" data-ink="#17251F" data-accent="#F4C94E" data-brand="#236952" data-dread="0">
+      <div class="container hero-inner">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="status-pill"><i aria-hidden="true"></i><b>NIGHTLINE 3.2</b><span>夜间接送服务已覆盖你所在的街道</span></div>
+            <h1 class="hero-title">
+              <span class="line">再晚，</span>
+              <span class="line">也带你<span class="hl"><span class="hl-route" aria-hidden="true"></span><span id="heroDest">回家</span></span><span class="title-dot">。</span></span>
+            </h1>
+            <p class="hero-lead">归途是只在夜里工作的智能领航。避开拥堵、施工，<br class="wide-only">和所有你不该遇见的人。</p>
+            <div class="hero-actions">
+              <a href="#tonight" class="btn btn-primary">
+                查看今晚路线
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+              <button class="btn btn-quiet js-audio" id="heroRadio" type="button">
+                <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span id="heroRadioLabel">打开夜间电台</span>
+              </button>
+            </div>
+            <ul class="hero-meta" aria-label="服务数据">
+              <li><strong>2,412,096</strong><span>次夜间抵达</span></li>
+              <li><strong>13 分钟</strong><span>预计到你家</span></li>
+              <li><strong>0 次</strong><span>夜间事故</span></li>
+            </ul>
+          </div>
+
+          <div class="route-console twitch" aria-label="归途路线演示">
+            <div class="console-top">
+              <span>今晚行程</span>
+              <span class="mono"><span id="visitCount">第 1 次查看</span> · 23:34</span>
+            </div>
+            <div class="map-panel">
+              <svg id="heroMap" viewBox="0 0 620 500" role="img" aria-label="从你所在的位置到临江路 17 号的路线地图">
+                <defs>
+                  <linearGradient id="heroWater" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#C6DCD3"/>
+                    <stop offset="1" stop-color="#A9C8BE"/>
+                  </linearGradient>
+                  <filter id="heroGlow" x="-50%" y="-50%" width="200%" height="200%">
+                    <feGaussianBlur stdDeviation="8"/>
+                  </filter>
+                </defs>
+                <rect width="620" height="500" fill="#EEE8DA"/>
+
+                <!-- city blocks -->
+                <g fill="#DED6C4" stroke="#CFC6B2" stroke-width="1">
+                  <rect x="14" y="20" width="48" height="86" rx="5"/>
+                  <rect x="96" y="20" width="40" height="86" rx="5"/>
+                  <rect x="176" y="20" width="154" height="86" rx="5"/>
+                  <rect x="372" y="20" width="102" height="86" rx="5"/>
+                  <rect x="14" y="144" width="48" height="28" rx="5"/>
+                  <rect x="96" y="144" width="40" height="28" rx="5"/>
+                  <rect x="176" y="144" width="154" height="28" rx="5"/>
+                  <rect x="372" y="144" width="102" height="28" rx="5"/>
+                  <rect x="14" y="216" width="48" height="74" rx="6"/>
+                  <rect x="96" y="216" width="40" height="74" rx="6"/>
+                  <rect x="176" y="216" width="154" height="74" rx="6"/>
+                  <rect x="372" y="216" width="102" height="74" rx="6"/>
+                  <rect x="14" y="334" width="48" height="48" rx="6"/>
+                  <rect x="96" y="334" width="40" height="48" rx="6"/>
+                  <rect x="372" y="334" width="102" height="48" rx="6"/>
+                  <rect x="14" y="424" width="48" height="58" rx="6"/>
+                  <rect x="96" y="424" width="40" height="58" rx="6"/>
+                  <rect x="176" y="424" width="154" height="58" rx="6"/>
+                  <rect x="372" y="424" width="102" height="58" rx="6"/>
+                </g>
+                <!-- block roof hints -->
+                <g fill="#CFC6B2" opacity=".75">
+                  <rect x="190" y="34" width="42" height="22" rx="2"/>
+                  <rect x="248" y="34" width="64" height="22" rx="2"/>
+                  <rect x="190" y="70" width="78" height="22" rx="2"/>
+                  <rect x="388" y="36" width="30" height="22" rx="2"/>
+                  <rect x="432" y="36" width="28" height="22" rx="2"/>
+                  <rect x="190" y="230" width="58" height="18" rx="2"/>
+                  <rect x="262" y="230" width="50" height="18" rx="2"/>
+                  <rect x="190" y="260" width="34" height="16" rx="2"/>
+                  <rect x="388" y="232" width="68" height="18" rx="2"/>
+                  <rect x="190" y="438" width="50" height="26" rx="2"/>
+                  <rect x="254" y="438" width="58" height="26" rx="2"/>
+                  <rect x="388" y="438" width="30" height="26" rx="2"/>
+                  <rect x="430" y="438" width="28" height="26" rx="2"/>
+                </g>
+                <!-- park -->
+                <rect x="174" y="332" width="158" height="50" rx="13" fill="#C9D7BF"/>
+                <g fill="#98B18F">
+                  <circle cx="192" cy="346" r="7"/><circle cx="216" cy="366" r="9"/><circle cx="247" cy="350" r="6"/>
+                  <circle cx="290" cy="364" r="9"/><circle cx="312" cy="347" r="6"/><circle cx="270" cy="340" r="5"/>
+                </g>
+                <text x="253" y="375" text-anchor="middle" class="map-park-label">槐树公园</text>
+                <!-- river -->
+                <path d="M551 0 C535 118 568 232 549 364 C537 434 552 472 574 500 H620 V0Z" fill="url(#heroWater)"/>
+                <path d="M551 0 C535 118 568 232 549 364 C537 434 552 472 574 500" fill="none" stroke="#9DBFB4" stroke-width="2"/>
+                <g fill="none" stroke="#E7F2EE" stroke-width="1.4" opacity=".6">
+                  <path d="M568 89q8 6 16 0t16 0"/><path d="M566 214q8 6 16 0t16 0"/><path d="M562 344q8 6 16 0t16 0"/>
+                </g>
+                <text x="586" y="271" text-anchor="middle" class="map-water-label" transform="rotate(82 586 271)">青 川 河</text>
+
+                <!-- streets -->
+                <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M80 0V500 M156 0V500 M352 0V500 M496 0V500 M0 126H546 M0 194H546 M0 312H546 M0 402H546" stroke="#D3CBB8" stroke-width="25"/>
+                  <path d="M80 0V500 M156 0V500 M352 0V500 M496 0V500 M0 126H546 M0 194H546 M0 312H546 M0 402H546" stroke="#FBF8F0" stroke-width="18"/>
+                  <path d="M80 0V500 M156 0V500 M352 0V500 M496 0V500 M0 126H546 M0 194H546 M0 312H546 M0 402H546" stroke="#C8C0AC" stroke-width="1.2" stroke-dasharray="3 11" opacity=".55"/>
+                </g>
+                <!-- street names -->
+                <g class="map-road-label">
+                  <text x="193" y="306">沿江大道</text>
+                  <text x="371" y="190">梧桐路</text>
+                  <text x="395" y="123">临江路</text>
+                  <text x="20" y="397">夜班街</text>
+                </g>
+
+                <!-- route -->
+                <path id="heroRouteUnder" d="" fill="none" stroke="#F4C94E" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+                <path id="heroRoute" d="" fill="none" stroke="#236952" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                <path id="heroRouteDash" d="" fill="none" stroke="#FBF8F0" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="1 13" opacity=".9"/>
+
+                <!-- home pin -->
+                <g transform="translate(496 126)">
+                  <line x1="0" y1="-34" x2="0" y2="-12" stroke="#17251F" stroke-width="1.5" stroke-dasharray="3 3"/>
+                  <rect x="-92" y="-68" width="184" height="34" rx="12" fill="#17251F"/>
+                  <text x="0" y="-46" text-anchor="middle" class="map-house-label">临江路 17 号 · 家</text>
+                  <circle r="16" fill="#17251F" stroke="#FBF8F0" stroke-width="3"/>
+                  <path d="M-7 1 0-7 7 1V8H1.5V3h-3v5H-7Z" fill="#F4C94E"/>
+                </g>
+                <!-- start pin -->
+                <g transform="translate(156 402)">
+                  <circle r="22" fill="none" stroke="#236952" stroke-width="1.5" opacity=".35"/>
+                  <circle r="15" fill="none" stroke="#236952" stroke-width="1.5" opacity=".55"/>
+                  <circle r="8" fill="#236952" stroke="#FBF8F0" stroke-width="3"/>
+                  <rect x="-37" y="27" width="74" height="28" rx="9" fill="#FBF8F0" stroke="#CFC7B5"/>
+                  <text x="0" y="46" text-anchor="middle" class="map-start-label">你在这里</text>
+                </g>
+                <!-- car marker -->
+                <g id="heroCar" transform="translate(156 402)">
+                  <circle r="16" fill="#17251F" stroke="#FBF8F0" stroke-width="3"/>
+                  <path d="M-7-6 9 0-7 6-3 0Z" fill="#F4C94E"/>
+                </g>
+              </svg>
+              <div class="map-eta">
+                <span class="eta-label">预计到达</span>
+                <strong id="etaTime">23:47</strong>
+                <span id="etaDelta">比平时快 2 分钟</span>
+              </div>
+              <div class="map-compass" aria-hidden="true"><span>N</span><i></i></div>
+            </div>
+            <div class="console-bottom">
+              <div class="driver-line">
+                <div class="driver-avatar" aria-hidden="true">夜</div>
+                <div class="driver-copy">
+                  <strong>夜班司机 · 0714</strong>
+                  <span id="driverNote">已为你避开 4 个红灯</span>
+                </div>
+                <span class="plates">江A·N0714</span>
+              </div>
+              <div class="route-picks" role="group" aria-label="选择今晚路线">
+                <button class="route-pick is-active" type="button" data-route="0" aria-pressed="true"><span>最快</span><b>13 分</b></button>
+                <button class="route-pick" type="button" data-route="1" aria-pressed="false"><span>安静</span><b>15 分</b></button>
+                <button class="route-pick" type="button" data-route="2" aria-pressed="false"><span>平时那条</span><b>— 分</b></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="partners">
+          <span>凌晨还在营业的，都认得这条路</span>
+          <div class="partner-names" aria-label="合作伙伴">
+            <b class="pn-radio">夜班电台 <small>FM 103.7</small></b>
+            <b class="pn-paper">《晚报》</b>
+            <b class="pn-store">24H 便利店</b>
+            <b class="pn-taxi">不眠出租车</b>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · WHY -->
+    <section class="section why" id="why" data-bg="#F4F0E5" data-ink="#17251F" data-accent="#F4C94E" data-brand="#236952" data-dread="0.03">
+      <div class="container">
+        <div class="split-head">
+          <div>
+            <span class="eyebrow">为什么是归途</span>
+            <h2>夜里的事，<br>交给它。</h2>
+          </div>
+          <p class="section-lead">看不见的路口，突然变道的车，还有那些你不好意思拒绝的人——归途都替你绕开。</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card feature-route twitch">
+            <div class="feature-icon">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M11 38c0-12 15-9 15-20 0-5 4-8 9-8" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="11" cy="38" r="4" fill="currentColor"/><path d="m29 10 7 0 0 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <span class="feature-tag">实时路况</span>
+            <h3>少走弯路</h3>
+            <p>每一秒都在重新计算路线。实时避开拥堵、施工和没有灯的路口。</p>
+            <p class="feature-note">也避开不想遇见的人。</p>
+          </article>
+          <article class="feature-card feature-quiet twitch">
+            <div class="feature-icon">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 20h8l9-7v22l-9-7H9z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/><path d="m32 19 8 10m0-10-8 10" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>
+            </div>
+            <span class="feature-tag">不打扰</span>
+            <h3>保持安静</h3>
+            <p>不寒暄，不外放，不问你为什么又这么晚才回去。</p>
+            <p class="feature-note">它只会在该说话时开口。</p>
+          </article>
+          <article class="feature-card feature-arrive twitch">
+            <div class="feature-icon">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 43s13-12 13-23a13 13 0 1 0-26 0c0 11 13 23 13 23Z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/><path d="m18 23 6-6 6 6v7h-4v-4h-4v4h-4z" fill="currentColor"/></svg>
+            </div>
+            <span class="feature-tag">使命必达</span>
+            <h3>一定抵达</h3>
+            <p>无论多晚，无论你在哪儿，归途都会把你送到家门口。</p>
+            <p class="feature-note">目前，还没有例外。</p>
+          </article>
+        </div>
+        <div class="road-ticker" aria-hidden="true">
+          <div class="road-ticker-track">
+            <span>沿江大道 <b>畅通</b></span><span>梧桐路 <b>车流稀少</b></span><span>青川桥 <b>无照明</b></span><span>临江路 <b>一路绿灯</b></span><span>槐树公园 <b>已闭园</b></span><span>你的楼下 <b>还有 80 米</b></span><span>夜班街 <b>请直行</b></span>
+            <span>沿江大道 <b>畅通</b></span><span>梧桐路 <b>车流稀少</b></span><span>青川桥 <b>无照明</b></span><span>临江路 <b>一路绿灯</b></span><span>槐树公园 <b>已闭园</b></span><span>你的楼下 <b>还有 80 米</b></span><span>夜班街 <b>请直行</b></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · TONIGHT -->
+    <section class="section tonight" id="tonight" data-bg="#F1EDE2" data-ink="#17251F" data-accent="#F4C94E" data-brand="#236952" data-dread="0.07">
+      <div class="container tonight-grid">
+        <div class="tonight-copy">
+          <span class="eyebrow">今晚的路线</span>
+          <h2>你只需要<br>坐好。</h2>
+          <p class="section-lead">从打开归途的那一刻起，剩下的它都会替你安排。</p>
+          <div class="trip-timeline">
+            <div class="trip-item"><time>23:34</time><div><p>你打开归途，输入了「家」。</p><small>没有拼车，没有额外乘客。</small></div></div>
+            <div class="trip-item"><time>23:36</time><div><p>已经避开 3 个拥堵路段。</p></div></div>
+            <div class="trip-item"><time>23:41</time><div><p>已经避开 2 个没有灯的路口。</p></div></div>
+            <div class="trip-item"><time>23:58</time><div><p>已经避开 1 个认识你的人。</p><small>对方曾三次回头。</small></div></div>
+            <div class="trip-item is-late"><time>00:06</time><div><p>正在避开回家的路。</p></div></div>
+          </div>
+        </div>
+        <aside class="profile-card twitch" id="profileCard" data-seat="right" aria-label="归途档案">
+          <div class="profile-top">
+            <span class="mini-label">归途档案</span>
+            <span class="saved-pill"><i aria-hidden="true"></i>已自动记住</span>
+          </div>
+          <div class="profile-route">
+            <div class="route-end">
+              <small>出发地</small>
+              <strong>你刚刚坐下的地方</strong>
+            </div>
+            <div class="route-link" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="route-end route-end-right">
+              <small>目的地</small>
+              <strong>临江路 17 号</strong>
+            </div>
+          </div>
+          <div class="profile-stats">
+            <div><span>走过</span><strong>41<small> 次</small></strong></div>
+            <div><span>最常到达</span><strong>23:47</strong></div>
+            <div><span>常坐座位</span><strong id="seatValue">后排右侧</strong></div>
+          </div>
+          <div class="seat-picker">
+            <svg class="seat-map" viewBox="0 0 320 146" aria-hidden="true">
+              <rect x="52" y="8" width="216" height="130" rx="48" fill="#ECEFE3" stroke="#BCC7B7" stroke-width="2"/>
+              <path d="M78 36 Q160 15 242 36" fill="none" stroke="#C7D0C0" stroke-width="2"/>
+              <rect x="88" y="34" width="54" height="31" rx="10" fill="#D6DCCE"/>
+              <rect x="178" y="34" width="54" height="31" rx="10" fill="#D6DCCE"/>
+              <rect x="88" y="82" width="54" height="42" rx="11" fill="#D6DCCE"/>
+              <rect x="178" y="82" width="54" height="42" rx="11" fill="#D6DCCE"/>
+              <circle cx="70" cy="58" r="10" fill="none" stroke="#A8B4A4" stroke-width="2.5"/>
+              <path d="M82 110h34" stroke="#B5C0B1" stroke-width="3" stroke-linecap="round"/>
+              <g id="seatPerson" transform="translate(238 0)">
+                <circle cx="0" cy="96" r="9" fill="#236952"/>
+                <rect x="-13" y="108" width="26" height="20" rx="9" fill="#236952"/>
+                <text x="0" y="112" text-anchor="middle" fill="#FBF8F0" font-size="10" font-weight="600">你</text>
+              </g>
+            </svg>
+            <div class="seat-copy">
+              <span class="field-label">这次坐哪边？</span>
+              <div class="segmented" role="group" aria-label="选择后排座位">
+                <button type="button" data-seat-btn="left" aria-pressed="false">左侧</button>
+                <button type="button" data-seat-btn="right" aria-pressed="true">右侧</button>
+              </div>
+              <p class="seat-note" id="seatNote" aria-live="polite">已记住。下次不用再选。</p>
+            </div>
+          </div>
+          <p class="profile-foot">你不需要输入地址。归途已经知道。</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 04 · CABIN CAMERAS -->
+    <section class="section cabin" id="cabin" data-bg="#ECE8DB" data-ink="#17251F" data-accent="#E8BF4C" data-brand="#236952" data-dread="0.2">
+      <div class="container">
+        <div class="split-head cabin-head">
+          <div>
+            <span class="eyebrow">归途车内影像</span>
+            <h2>看得见的<br>安全感。</h2>
+          </div>
+          <p class="section-lead">前挡风、驾驶座、后排，三路实时影像。只有你和车里的人能看见。</p>
+        </div>
+        <div class="cabin-shell twitch" id="cabinShell">
+          <div class="cam-head">
+            <span>车内影像 · 加密回传</span>
+            <span class="mono"><i class="rec-dot" aria-hidden="true"></i> LIVE · <span id="camClock">00:13:33</span></span>
+          </div>
+          <div class="cam-stage" id="camStage" data-cam="front">
+            <!-- CAM 01 : FRONT -->
+            <div class="cam-view cam-front" id="cam-front" data-view="front" role="tabpanel" aria-labelledby="cam-tab-front">
+              <svg viewBox="0 0 1280 660" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs>
+                  <linearGradient id="frontSky" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#091613"/>
+                    <stop offset=".62" stop-color="#182922"/>
+                    <stop offset="1" stop-color="#1D2A22"/>
+                  </linearGradient>
+                  <linearGradient id="frontRoad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#1D2823"/>
+                    <stop offset="1" stop-color="#0C1411"/>
+                  </linearGradient>
+                  <radialGradient id="frontBeam" cx="50%" cy="0" r="85%">
+                    <stop offset="0" stop-color="#E7D396" stop-opacity=".4"/>
+                    <stop offset=".52" stop-color="#D5BE7E" stop-opacity=".11"/>
+                    <stop offset="1" stop-color="#D5BE7E" stop-opacity="0"/>
+                  </radialGradient>
+                  <linearGradient id="frontDash" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#0C1612"/>
+                    <stop offset="1" stop-color="#040806"/>
+                  </linearGradient>
+                  <radialGradient id="frontHaze" cx="50%" cy="50%" r="50%">
+                    <stop offset="0" stop-color="#D7C387" stop-opacity=".3"/>
+                    <stop offset="1" stop-color="#D7C387" stop-opacity="0"/>
+                  </radialGradient>
+                  <filter id="frontBlur" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="9"/></filter>
+                </defs>
+                <rect width="1280" height="660" fill="url(#frontSky)"/>
+                <circle cx="918" cy="152" r="196" fill="url(#frontHaze)"/>
+                <circle cx="918" cy="152" r="25" fill="#D8C890" opacity=".42"/>
+                <!-- distant skyline -->
+                <g fill="#0B1512">
+                  <path d="M0 310V239h44v-22h30v42h24v-62h44v35h24v-22h52v78Z"/>
+                  <path d="M930 310v-66h36v-37h42v38h28v-20h34v22h40v-46h40v57h40v-24h36v76Z"/>
+                  <path d="M260 310v-30h40v-29h26v37h24v22Z"/>
+                  <path d="M828 310v-42h30v-28h26v70Z"/>
+                </g>
+                <g fill="#D0B760" opacity=".58">
+                  <rect x="54" y="258" width="4" height="7"/><rect x="72" y="278" width="4" height="7"/>
+                  <rect x="138" y="248" width="4" height="7"/><rect x="155" y="268" width="4" height="7"/>
+                  <rect x="992" y="259" width="4" height="7"/><rect x="1008" y="278" width="4" height="7"/>
+                  <rect x="1100" y="242" width="4" height="7"/><rect x="1168" y="262" width="4" height="7"/>
+                </g>
+                <!-- road -->
+                <polygon points="434,314 846,314 1220,660 60,660" fill="url(#frontRoad)"/>
+                <polygon points="492,316 788,316 1028,660 252,660" fill="url(#frontBeam)"/>
+                <g fill="none" stroke="#BBC09F" stroke-linecap="round">
+                  <path d="M442 314 36 660M838 314 1244 660" stroke-width="5" opacity=".45"/>
+                  <path d="M640 324V658" stroke="#D9D1A5" stroke-width="5" stroke-dasharray="24 24" opacity=".7" class="lane-dash"/>
+                  <path d="M574 322 466 660M706 322 814 660" stroke="#9B9F84" stroke-width="2" stroke-dasharray="12 18" opacity=".38"/>
+                </g>
+                <!-- streetlights -->
+                <g>
+                  <path d="M367 442V268q0-24-24-24h-24" fill="none" stroke="#070D0B" stroke-width="7"/>
+                  <circle cx="313" cy="244" r="30" fill="#D5B764" opacity=".22" filter="url(#frontBlur)"/>
+                  <circle cx="313" cy="244" r="7" fill="#E3C878"/>
+                  <path d="M924 403V252q0-20 20-20h18" fill="none" stroke="#070D0B" stroke-width="6"/>
+                  <circle cx="968" cy="232" r="26" fill="#D5B764" opacity=".19" filter="url(#frontBlur)"/>
+                  <circle cx="968" cy="232" r="6" fill="#E3C878"/>
+                </g>
+                <!-- rearview mirror -->
+                <g>
+                  <path d="M640 0v26" stroke="#31443A" stroke-width="7"/>
+                  <rect x="562" y="23" width="156" height="58" rx="22" fill="#050907" stroke="#304238" stroke-width="3"/>
+                  <rect x="572" y="32" width="136" height="40" rx="15" fill="#0B1511"/>
+                  <rect x="596" y="45" width="31" height="22" rx="7" fill="#15221B"/>
+                  <rect x="655" y="45" width="31" height="22" rx="7" fill="#15221B"/>
+                  <path d="M640 88v18" stroke="#CDB56D" stroke-width="2" opacity=".55"/>
+                </g>
+                <!-- dashboard -->
+                <path d="M0 516C278 471 1002 471 1280 516V660H0Z" fill="url(#frontDash)"/>
+                <path d="M0 516C278 471 1002 471 1280 516" fill="none" stroke="#26382F" stroke-width="3"/>
+                <ellipse cx="640" cy="590" rx="420" ry="84" fill="#050908"/>
+                <g>
+                  <rect x="546" y="554" width="188" height="88" rx="23" fill="#09130F" stroke="#253930" stroke-width="2"/>
+                  <path d="M573 615a35 35 0 0 1 63-20" fill="none" stroke="#CDB35F" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M704 615a35 35 0 0 0-63-20" fill="none" stroke="#57796A" stroke-width="4" stroke-linecap="round"/>
+                  <text x="640" y="617" text-anchor="middle" fill="#D8D7C5" font-size="18" font-family="IBM Plex Mono, monospace">23:38</text>
+                </g>
+                <g>
+                  <rect x="902" y="552" width="248" height="92" rx="16" fill="#0A1712" stroke="#294035" stroke-width="2"/>
+                  <path d="M928 605c14-16 22-22 36-27 9-4 13-11 12-21" fill="none" stroke="#E1BE62" stroke-width="4" stroke-linecap="round"/>
+                  <circle cx="977" cy="556" r="5" fill="#E1BE62"/>
+                  <text x="1006" y="589" fill="#D2D9CD" font-size="16">归途</text>
+                  <text x="1006" y="612" fill="#94AC9E" font-size="12">还有 3.8 km</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- CAM 02 : DRIVER -->
+            <div class="cam-view cam-driver" id="cam-driver" data-view="driver" role="tabpanel" aria-labelledby="cam-tab-driver" hidden>
+              <svg viewBox="0 0 1280 660" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs>
+                  <linearGradient id="driverNight" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#172923"/>
+                    <stop offset="1" stop-color="#08110E"/>
+                  </linearGradient>
+                  <linearGradient id="driverSeat" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#16241D"/>
+                    <stop offset="1" stop-color="#0A110E"/>
+                  </linearGradient>
+                  <linearGradient id="driverDash" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#0D1914"/>
+                    <stop offset="1" stop-color="#040806"/>
+                  </linearGradient>
+                  <filter id="driverBlur" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="22"/></filter>
+                </defs>
+                <rect width="1280" height="660" fill="#050B08"/>
+                <!-- windows -->
+                <path d="M86 112Q160 64 264 74L360 102V420H70Z" fill="url(#driverNight)"/>
+                <path d="M920 102 1016 74q104-10 178 38v308H920Z" fill="url(#driverNight)"/>
+                <g filter="url(#driverBlur)" opacity=".7">
+                  <circle cx="196" cy="178" r="32" fill="#DDBB61"/>
+                  <rect x="260" y="130" width="14" height="190" fill="#62745E" opacity=".4"/>
+                  <circle cx="1090" cy="174" r="25" fill="#DAB85F"/>
+                  <circle cx="1170" cy="246" r="21" fill="#D4AA4D"/>
+                  <rect x="147" y="284" width="170" height="10" rx="5" fill="#C5A859" opacity=".5"/>
+                </g>
+                <!-- window reflections -->
+                <path d="m180 110 48 0-108 280h-44Z" fill="#D5E0D4" opacity=".035"/>
+                <path d="m1008 110 42 0 108 280h-32Z" fill="#D5E0D4" opacity=".035"/>
+                <!-- roof and pillars -->
+                <path d="M0 0H1280V92Q946 56 640 56 334 56 0 92Z" fill="#040806"/>
+                <path d="M0 84Q150 60 320 72L168 470 60 660H0Z" fill="#070E0B"/>
+                <path d="M1280 84Q1130 60 960 72L1112 470 1220 660H1280Z" fill="#070E0B"/>
+                <path d="M550 0h180v34q-90 12-180 0Z" fill="#101B16"/>
+                <rect x="602" y="23" width="76" height="10" rx="5" fill="#B9B99A" opacity=".28"/>
+                <!-- rear-view mirror top center -->
+                <path d="M640 0v22" stroke="#26382E" stroke-width="6"/>
+                <rect x="552" y="20" width="176" height="55" rx="20" fill="#040806" stroke="#26382E" stroke-width="2"/>
+                <rect x="562" y="29" width="156" height="37" rx="14" fill="#0B1511"/>
+                <!-- right passenger seat -->
+                <g opacity=".78">
+                  <rect x="934" y="194" width="136" height="100" rx="36" fill="url(#driverSeat)" stroke="#25372D" stroke-width="2"/>
+                  <path d="M892 298Q986 276 1094 300L1134 626H880Z" fill="url(#driverSeat)" stroke="#23352B" stroke-width="2"/>
+                  <path d="M986 304V596" stroke="#1E3027" stroke-width="2"/>
+                </g>
+                <!-- empty driver seat -->
+                <rect x="324" y="174" width="154" height="112" rx="38" fill="url(#driverSeat)" stroke="#2A3D32" stroke-width="3"/>
+                <path d="M286 302Q400 263 514 302L562 630H238Z" fill="url(#driverSeat)" stroke="#2B3E33" stroke-width="3"/>
+                <path d="M400 312V612M316 324Q296 464 300 612M486 324Q506 464 500 612" fill="none" stroke="#22362B" stroke-width="2"/>
+                <path d="M334 300 478 585" fill="none" stroke="#514F37" stroke-width="11" stroke-linecap="round"/>
+                <rect x="456" y="530" width="30" height="42" rx="6" fill="#2C3327" transform="rotate(-22 471 551)"/>
+                <!-- steering wheel -->
+                <g class="steer-wheel">
+                  <ellipse cx="400" cy="476" rx="152" ry="64" fill="none" stroke="#2F4036" stroke-width="18"/>
+                  <path d="M400 476 274 491M400 476 526 492M400 476V534" fill="none" stroke="#273A30" stroke-width="14"/>
+                  <ellipse cx="400" cy="477" rx="45" ry="23" fill="#17261E" stroke="#384B40" stroke-width="2"/>
+                  <path d="M378 477h44" stroke="#988E5A" stroke-width="3" stroke-linecap="round"/>
+                </g>
+                <!-- dashboard -->
+                <path d="M186 530Q640 478 1094 530L1208 660H86Z" fill="url(#driverDash)"/>
+                <path d="M186 530Q640 478 1094 530" fill="none" stroke="#2A3E33" stroke-width="3"/>
+                <rect x="742" y="546" width="172" height="64" rx="16" fill="#08130F" stroke="#263C31" stroke-width="2"/>
+                <text x="828" y="575" text-anchor="middle" fill="#D5B65F" font-size="23" font-family="IBM Plex Mono, monospace">0 kg</text>
+                <text x="828" y="595" text-anchor="middle" fill="#7F9A8B" font-size="11" letter-spacing="1.5">DRIVER SEAT</text>
+                <g fill="#112019" stroke="#263A2F" stroke-width="1.5">
+                  <rect x="466" y="546" width="54" height="54" rx="13"/><rect x="530" y="546" width="54" height="54" rx="13"/><rect x="594" y="546" width="54" height="54" rx="13"/>
+                </g>
+                <g fill="#789085">
+                  <circle cx="493" cy="573" r="4"/><circle cx="557" cy="573" r="4"/><circle cx="621" cy="573" r="4"/>
+                </g>
+                <!-- faint interior grain lines -->
+                <path d="M0 75H1280" stroke="#17271F" stroke-width="2" opacity=".7"/>
+              </svg>
+            </div>
+
+            <!-- CAM 03 : REAR -->
+            <div class="cam-view cam-rear" id="cam-rear" data-view="rear" role="tabpanel" aria-labelledby="cam-tab-rear" hidden>
+              <svg viewBox="0 0 1280 660" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs>
+                  <linearGradient id="rearNight" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#1B2D27"/>
+                    <stop offset="1" stop-color="#0B1410"/>
+                  </linearGradient>
+                  <linearGradient id="rearSeat" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#17251E"/>
+                    <stop offset="1" stop-color="#09110D"/>
+                  </linearGradient>
+                  <radialGradient id="rearFace" cx="42%" cy="34%" r="72%">
+                    <stop offset="0" stop-color="#A8AF9C"/>
+                    <stop offset=".55" stop-color="#6E7D70"/>
+                    <stop offset="1" stop-color="#2C3A31"/>
+                  </radialGradient>
+                  <filter id="rearBlur" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="18"/></filter>
+                </defs>
+                <rect width="1280" height="660" fill="#050B08"/>
+                <!-- rear windshield -->
+                <path d="M322 52Q640 26 958 52L1008 354Q640 392 272 354Z" fill="url(#rearNight)" stroke="#22372D" stroke-width="4"/>
+                <g filter="url(#rearBlur)">
+                  <circle cx="456" cy="162" r="38" fill="#D7B45E" opacity=".46"/>
+                  <circle cx="816" cy="134" r="25" fill="#D4AD57" opacity=".38"/>
+                  <rect x="566" y="242" width="70" height="12" rx="6" fill="#B15643" opacity=".5"/>
+                  <rect x="672" y="238" width="52" height="10" rx="5" fill="#B15643" opacity=".5"/>
+                </g>
+                <g fill="none" stroke="#718476" stroke-width="2" opacity=".35">
+                  <path d="M422 346Q640 276 864 343"/><path d="M486 366Q640 304 798 364"/>
+                </g>
+                <!-- pillars / shelf -->
+                <path d="M0 0H1280V110Q992 48 640 48 288 48 0 110Z" fill="#040806"/>
+                <path d="M0 88Q158 48 306 58L174 410 0 660Z" fill="#070E0B"/>
+                <path d="M1280 88Q1122 48 974 58L1106 410 1280 660Z" fill="#070E0B"/>
+                <path d="M250 352Q640 390 1030 352L1090 434Q640 470 190 434Z" fill="#0A130F"/>
+                <rect x="600" y="24" width="80" height="12" rx="6" fill="#C6C3A5" opacity=".27"/>
+                <!-- backrest -->
+                <path d="M112 322Q640 258 1168 322L1214 624Q640 670 66 624Z" fill="url(#rearSeat)" stroke="#2A3B31" stroke-width="3"/>
+                <!-- left empty seat -->
+                <rect x="236" y="190" width="190" height="134" rx="44" fill="url(#rearSeat)" stroke="#2B3D32" stroke-width="3"/>
+                <path d="M236 330Q330 298 424 330L458 604H204Z" fill="url(#rearSeat)" stroke="#2A3C31" stroke-width="2"/>
+                <path d="M330 336V588M244 360Q274 464 266 592" fill="none" stroke="#22352A" stroke-width="2"/>
+                <path d="M268 326 410 592" fill="none" stroke="#4C4D39" stroke-width="11" stroke-linecap="round"/>
+                <rect x="386" y="538" width="30" height="42" rx="6" fill="#2B3328" transform="rotate(-20 401 559)"/>
+                <!-- right seat + figure -->
+                <g>
+                  <rect x="846" y="190" width="190" height="134" rx="44" fill="url(#rearSeat)" stroke="#2B3D32" stroke-width="3"/>
+                  <path d="M834 330Q956 300 1084 332L1100 612H856Z" fill="url(#rearSeat)" stroke="#2A3C31" stroke-width="2"/>
+                  <g id="rearFigure">
+                    <path d="M810 618C818 492 838 418 892 384 932 360 1006 358 1052 390 1100 424 1124 500 1130 620Z" fill="#030706"/>
+                    <path d="M922 388Q958 418 994 389L1012 462Q957 490 902 458Z" fill="#030706"/>
+                    <path d="M880 330C876 243 904 188 960 185 1018 184 1046 240 1040 330 1016 284 976 258 916 276 902 286 890 306 880 330Z" fill="#030706"/>
+                    <g transform="rotate(-5 962 330)">
+                      <path d="M914 273C905 308 912 351 934 371 948 386 978 385 997 364 1016 340 1015 303 1006 273 973 252 947 251 914 273Z" fill="url(#rearFace)"/>
+                      <path d="M921 310C931 324 943 328 956 320M988 309C981 324 971 330 958 323" fill="none" stroke="#36443A" stroke-width="4" opacity=".55" stroke-linecap="round"/>
+                      <path d="M925 300Q937 292 950 303 939 312 928 306Z" fill="#020504"/>
+                      <path d="M968 302Q980 292 995 300 986 312 973 308Z" fill="#020504"/>
+                      <circle cx="940" cy="302" r="1.9" fill="#E5E0C5"/>
+                      <circle cx="981" cy="301" r="2.2" fill="#E5E0C5"/>
+                      <circle cx="940.6" cy="302.3" r=".8" fill="#020504"/>
+                      <circle cx="980.3" cy="301.3" r=".9" fill="#020504"/>
+                      <path d="M959 313Q954 327 958 331 964 335 969 330" fill="none" stroke="#465447" stroke-width="3.4" stroke-linecap="round" opacity=".55"/>
+                      <path d="M942 346Q961 352 982 341" fill="none" stroke="#142019" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+                      <path d="M977 342q6-1 9-5" fill="none" stroke="#142019" stroke-width="3.5" stroke-linecap="round" opacity=".8"/>
+                      <path d="M926 349Q936 384 930 413" fill="none" stroke="#030706" stroke-width="3" stroke-linecap="round" opacity=".24"/>
+                    </g>
+                    <path d="M897 386 1068 552" fill="none" stroke="#202A21" stroke-width="17"/>
+                    <rect x="1004" y="504" width="37" height="50" rx="6" fill="#2A3328" transform="rotate(-32 1022 529)"/>
+                  </g>
+                </g>
+                <!-- overhead ambient light -->
+                <rect x="588" y="24" width="104" height="13" rx="6.5" fill="#B9B796" opacity=".2"/>
+                <!-- interior vignette -->
+                <path d="M0 0H1280V92H0Z" fill="#020403" opacity=".5"/>
+              </svg>
+            </div>
+            <canvas id="camStatic" class="cam-static" width="320" height="180" aria-hidden="true"></canvas>
+            <div class="cam-hud-top">
+              <span id="camLabel">CAM 01 · 前挡风</span>
+              <span id="camHudClock">23:38:14</span>
+            </div>
+            <div class="cam-hud-bottom">
+              <span class="cam-motion" id="camMotion">前方畅通</span>
+              <span>NIGHTLINE CABIN</span>
+            </div>
+          </div>
+          <div class="cam-controls">
+            <div class="cam-tabs" role="tablist" aria-label="切换机位">
+              <button class="cam-tab" id="cam-tab-front" type="button" role="tab" aria-selected="true" aria-controls="cam-front" tabindex="0" data-cam-btn="front"><span class="cam-no">01</span>前挡风</button>
+              <button class="cam-tab" id="cam-tab-driver" type="button" role="tab" aria-selected="false" aria-controls="cam-driver" tabindex="-1" data-cam-btn="driver"><span class="cam-no">02</span>驾驶座</button>
+              <button class="cam-tab" id="cam-tab-rear" type="button" role="tab" aria-selected="false" aria-controls="cam-rear" tabindex="-1" data-cam-btn="rear"><span class="cam-no">03</span>后排</button>
+            </div>
+            <p class="cam-caption" id="camCaption" aria-live="polite">前路畅通。目前车内只有你一名乘客。</p>
+          </div>
+        </div>
+        <p class="cabin-footnote">影像仅保存在本车。本车没有云端。</p>
+      </div>
+    </section>
+
+    <!-- 05 · VOICES -->
+    <section class="section voices" id="voices" data-bg="#E6E0D1" data-ink="#19251E" data-accent="#D0A63C" data-brand="#2C6351" data-dread="0.32">
+      <div class="container">
+        <div class="voice-head">
+          <div>
+            <span class="eyebrow">深夜乘客说</span>
+            <h2>他们都说，<br>像回家一样。</h2>
+          </div>
+          <div class="rating-lockup">
+            <strong>4.98<span>/5</span></strong>
+            <p>来自 81,204 位深夜乘客<br>的真实评价</p>
+          </div>
+        </div>
+        <div class="voice-grid">
+          <article class="voice-card twitch">
+            <div class="stars" aria-label="五星评价">★★★★★</div>
+            <blockquote>“一上车它就认出我了。没问地址，直接把我送到楼下。它比我更清楚我住哪儿。”</blockquote>
+            <div class="voice-who">
+              <div class="voice-avatar" aria-hidden="true">周</div>
+              <div><strong>周女士</strong><small>第 212 次乘坐</small></div>
+            </div>
+          </article>
+          <article class="voice-card twitch">
+            <div class="stars" aria-label="五星评价">★★★★★</div>
+            <blockquote>“那天我在后排睡着了。醒来时身上多了一件外套。车里只有我一个人。”</blockquote>
+            <div class="voice-who">
+              <div class="voice-avatar avatar-moss" aria-hidden="true">哲</div>
+              <div><strong>阿哲</strong><small>夜班编辑</small></div>
+            </div>
+          </article>
+          <article class="voice-card voice-card-dark twitch">
+            <div class="stars" aria-label="五星评价">★★★★★</div>
+            <blockquote>“司机全程没有回头。可后视镜里，一直有人在对我笑。”</blockquote>
+            <div class="voice-who">
+              <div class="voice-avatar avatar-eyes" aria-hidden="true"><i></i><i></i></div>
+              <div><strong>后排乘客</strong><small>未购票 · 行程进行中</small></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 · NUMBERS -->
+    <section class="section numbers" id="numbers" data-bg="#B8BAAE" data-ink="#16201B" data-accent="#B78D28" data-brand="#3B5F51" data-dread="0.45">
+      <div class="container">
+        <div class="numbers-head">
+          <span class="eyebrow">归途夜间数据</span>
+          <h2>今晚，很多人都在路上。</h2>
+        </div>
+        <div class="stats-band">
+          <div class="stat twitch"><strong class="stat-value" id="livesCount" data-count="2412096">0</strong><span class="stat-label">已安全抵达</span></div>
+          <div class="stat twitch"><strong class="stat-value">0</strong><span class="stat-label">夜间事故</span></div>
+          <div class="stat twitch"><strong class="stat-value">1</strong><span class="stat-label">辆正在接你</span></div>
+          <div class="stat twitch"><strong class="stat-value mono-value" id="withUs">00:00:00</strong><span class="stat-label">你在这条路上花了多久</span></div>
+        </div>
+        <p class="screen-note" id="screenNote">你面前的屏幕是 1440 × 900。屏幕后面没有窗。</p>
+      </div>
+    </section>
+
+    <!-- 07 · PLANS -->
+    <section class="section plans" id="plans" data-bg="#7E8479" data-ink="#111812" data-accent="#F0CA5A" data-brand="#2E4B40" data-dread="0.55">
+      <div class="container">
+        <div class="plans-head">
+          <span class="eyebrow">选一种回去的方式</span>
+          <h2>今晚，怎么回去？</h2>
+          <p class="section-lead">三种价格，一条路。</p>
+        </div>
+        <div class="price-grid">
+          <article class="price-card twitch">
+            <div class="price-title"><h3>独行</h3><span class="price-badge">最安静</span></div>
+            <div class="price-amount">¥32<span>/ 次</span></div>
+            <p class="price-desc">只载你一个人。</p>
+            <ul>
+              <li>只走最快路线</li>
+              <li>可以随时更改目的地</li>
+              <li>全程不拼车</li>
+            </ul>
+            <button class="btn btn-plan js-plan" type="button" data-plan="0">选独行</button>
+          </article>
+          <article class="price-card twitch">
+            <div class="price-title"><h3>同路</h3><span class="price-badge">最受欢迎</span></div>
+            <div class="price-amount">¥18<span>/ 次</span></div>
+            <p class="price-desc">有人陪，路会短一点。</p>
+            <ul>
+              <li>顺路接 1 位乘客</li>
+              <li>无需再次确认手机号</li>
+              <li>它在后排右侧等你</li>
+            </ul>
+            <button class="btn btn-plan js-plan" type="button" data-plan="1">选同路</button>
+          </article>
+          <article class="price-card price-card-forever twitch">
+            <div class="price-title"><h3>留下</h3><span class="price-badge">最划算</span></div>
+            <div class="price-amount">¥0<span>/ 永远</span></div>
+            <p class="price-desc">最划算的一条路。</p>
+            <ul>
+              <li>不用付钱</li>
+              <li>无需目的地</li>
+              <li>没有下车站</li>
+            </ul>
+            <button class="btn btn-forever js-plan" type="button" data-plan="2">就这么回去</button>
+          </article>
+        </div>
+        <p class="price-note">* 取消政策：你所在地区不支持取消。你的所在地区是：<b>后排。</b></p>
+      </div>
+    </section>
+
+    <!-- 08 · FAQ -->
+    <section class="section faq" id="faq" data-bg="#3C4941" data-ink="#E1DED0" data-accent="#E8C260" data-brand="#9DB9A8" data-dread="0.66">
+      <div class="container faq-grid">
+        <div class="faq-intro">
+          <span class="eyebrow">还可以问</span>
+          <h2>你还有<br>什么想问？</h2>
+          <p class="faq-aside">如果以上都不是你想问的，可以直接问司机。<br>不建议拍他的肩膀。</p>
+        </div>
+        <div class="faq-list">
+          <details class="twitch">
+            <summary>为什么司机不和我说话？</summary>
+            <p>为了让你好好休息。也可能，是因为他没有嘴。</p>
+          </details>
+          <details class="twitch">
+            <summary>后排显示有人，但我没看见。</summary>
+            <p>请不要回头确认。回头会让我们重新计算人数。</p>
+          </details>
+          <details class="twitch">
+            <summary>可以中途下车吗？</summary>
+            <p>当然。请选择离你最近的车门，无论它在哪儿。</p>
+          </details>
+          <details class="twitch">
+            <summary>你们会把我的数据给谁？</summary>
+            <p>不会。我们只留给自己。你的地址、作息、呼吸频率，都只用来把你送回去。</p>
+          </details>
+          <details class="twitch">
+            <summary>我到底在哪儿？</summary>
+            <p>您已到达目的地附近。请勿四处张望。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 · TRIP REPLAY -->
+    <section class="dark-sequence descent" id="descent" data-bg="#111B16" data-ink="#CAD8CD" data-accent="#D9B34E" data-brand="#85A390" data-dread="0.81">
+      <div class="sticky">
+        <div class="replay-wrap">
+          <div class="replay-top">
+            <span class="eyebrow">行程回放 · TRIP 0714</span>
+            <div class="replay-clock"><span id="replayClock">23:34</span><i>→</i><span>03:44</span></div>
+          </div>
+          <div class="replay-grid">
+            <div class="replay-main">
+              <div class="voice-prompt">
+                <span class="prompt-kicker">导航语音</span>
+                <p id="voicePrompt">前方沿江大道，请直行。</p>
+              </div>
+              <div class="replay-distance"><strong id="replayDistance">3.8</strong><span class="replay-unit" id="replayUnit">km</span><span class="to-home">距家</span></div>
+              <p class="replay-note" id="replayNote">正在回放你的第 41 次行程。</p>
+            </div>
+            <div class="trip-log" id="tripLog" aria-label="行程日志">
+              <div class="log-line" data-at="0.02"><time>23:34:07</time><span>已为你规划路线：回家</span></div>
+              <div class="log-line" data-at="0.11"><time>23:36:20</time><span>已避开 3 个拥堵路段</span></div>
+              <div class="log-line" data-at="0.20"><time>23:41:02</time><span>已避开 2 个没有灯的路口</span></div>
+              <div class="log-line" data-at="0.29"><time>23:52:48</time><span>已避开监控路段 1 处</span></div>
+              <div class="log-line" data-at="0.37" data-tone="warn"><time>23:58:11</time><span>已避开你的家人</span></div>
+              <div class="log-line" data-at="0.46" data-tone="warn"><time>00:06:03</time><span>正在重新规划路线…</span></div>
+              <div class="log-line" data-at="0.55" data-tone="warn"><time>00:06:04</time><span>目的地已更改：后排</span></div>
+              <div class="log-line" data-at="0.64" data-tone="warn"><time>00:06:05</time><span>后排乘客已系好安全带</span></div>
+              <div class="log-line" data-at="0.74" data-tone="red"><time>00:06:06</time><span>前排驾驶员：未检测到</span></div>
+              <div class="log-line" data-at="0.84" data-tone="warn"><time>03:44:43</time><span>正在经过同一个路口</span></div>
+              <div class="log-line" data-at="0.92" data-tone="red"><time>03:44:44</time><span>剩余 80 米。已到达。</span></div>
+            </div>
+          </div>
+          <div class="replay-foot">
+            <span class="scroll-hint">继续向下 · 回放仍在继续</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 · LOOP -->
+    <section class="dark-sequence loop" id="loop" data-bg="#080F0C" data-ink="#CED9CF" data-accent="#B84233" data-brand="#85A392" data-dread="0.9">
+      <div class="sticky">
+        <div class="loop-grid">
+          <div class="loop-copy">
+            <span class="eyebrow">实时位置 · 临江路</span>
+            <h2 class="loop-title"><span id="loopCount">第 1 圈</span><br>你已经在楼下。</h2>
+            <p class="loop-sub" id="loopSub">还有 80 米。</p>
+            <div class="loop-meta">
+              <div><span>目的地</span><b>临江路 17 号</b></div>
+              <div><span>预计到达</span><b id="loopEta">23:47</b></div>
+            </div>
+          </div>
+          <div class="loop-map" id="loopMapWrap">
+            <svg id="loopMap" viewBox="0 0 600 600" role="img" aria-label="围绕临江路 17 号不断绕圈的地图">
+              <defs>
+                <radialGradient id="loopGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0" stop-color="#E0BB55" stop-opacity=".17"/>
+                  <stop offset="1" stop-color="#E0BB55" stop-opacity="0"/>
+                </radialGradient>
+                <filter id="loopBlur" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="12"/></filter>
+              </defs>
+              <rect width="600" height="600" fill="#08110D"/>
+              <circle cx="300" cy="300" r="276" fill="url(#loopGlow)"/>
+              <!-- faint city grid -->
+              <g fill="#0C1712" stroke="#182A20" stroke-width="1">
+                <rect x="8" y="8" width="72" height="78" rx="9"/><rect x="8" y="108" width="72" height="150" rx="9"/>
+                <rect x="8" y="280" width="72" height="150" rx="9"/><rect x="8" y="452" width="72" height="138" rx="9"/>
+                <rect x="520" y="8" width="72" height="78" rx="9"/><rect x="520" y="108" width="72" height="150" rx="9"/>
+                <rect x="520" y="280" width="72" height="150" rx="9"/><rect x="520" y="452" width="72" height="138" rx="9"/>
+                <rect x="108" y="8" width="384" height="70" rx="9"/><rect x="108" y="522" width="384" height="68" rx="9"/>
+              </g>
+              <g stroke="#1D3025" stroke-width="1.5" opacity=".8">
+                <path d="M0 93H600M0 270H600M0 442H600M96 0V600M510 0V600"/>
+              </g>
+              <!-- the block -->
+              <rect x="150" y="138" width="300" height="324" rx="24" fill="#0D1914" stroke="#263B2F" stroke-width="2"/>
+              <rect x="178" y="178" width="86" height="56" rx="7" fill="#12221A"/>
+              <rect x="344" y="168" width="80" height="58" rx="7" fill="#12221A"/>
+              <rect x="178" y="354" width="78" height="78" rx="7" fill="#12221A"/>
+              <rect x="348" y="366" width="78" height="66" rx="7" fill="#12221A"/>
+              <path d="M300 172V452" stroke="#1B2E23" stroke-width="2" stroke-dasharray="3 9"/>
+              <!-- house -->
+              <g class="loop-house">
+                <path d="M234 286 300 232 366 286Z" fill="#C6A94B"/>
+                <rect x="252" y="286" width="96" height="78" rx="3" fill="#17271E" stroke="#C6A94B" stroke-width="2"/>
+                <rect x="292" y="326" width="20" height="38" rx="2" fill="#B74233"/>
+                <rect x="265" y="300" width="17" height="20" rx="2" fill="#E5C45C" class="house-window"/>
+                <rect x="318" y="300" width="17" height="20" rx="2" fill="#E5C45C" class="house-window"/>
+                <text x="300" y="395" text-anchor="middle" class="loop-house-label">临江路 17 号</text>
+              </g>
+              <!-- roads around the block -->
+              <path d="M300 500H148q-42 0-42-42V142q0-42 42-42h304q42 0 42 42v316q0 42-42 42H300" fill="none" stroke="#1B2B22" stroke-width="44" stroke-linecap="round"/>
+              <path d="M300 500H148q-42 0-42-42V142q0-42 42-42h304q42 0 42 42v316q0 42-42 42H300" fill="none" stroke="#31473A" stroke-width="2" stroke-dasharray="9 13" opacity=".55"/>
+              <!-- route -->
+              <path id="loopBase" d="M300 500H148q-42 0-42-42V142q0-42 42-42h304q42 0 42 42v316q0 42-42 42H300" fill="none" stroke="#DAB34F" stroke-width="6" stroke-linecap="round" opacity=".2"/>
+              <path id="loopTrace" d="M300 500H148q-42 0-42-42V142q0-42 42-42h304q42 0 42 42v316q0 42-42 42H300" fill="none" stroke="#DAB34F" stroke-width="7" stroke-linecap="round"/>
+              <g id="loopCar" transform="translate(300 500)">
+                <circle r="20" fill="#DAB34F" opacity=".18" filter="url(#loopBlur)"/>
+                <circle r="13" fill="#E5C25B" stroke="#08100C" stroke-width="4"/>
+                <path d="M-6-5 7 0-6 5-2 0Z" fill="#08100C"/>
+              </g>
+              <!-- street names -->
+              <g fill="#728B7E" font-size="13" letter-spacing="4">
+                <text x="300" y="566" text-anchor="middle">沿 江 大 道</text>
+                <text x="53" y="300" text-anchor="middle" transform="rotate(90 53 300)">青 川 巷</text>
+                <text x="548" y="300" text-anchor="middle" transform="rotate(-90 548 300)">梧 桐 里</text>
+                <text x="300" y="45" text-anchor="middle">夜 班 街</text>
+              </g>
+            </svg>
+            <div class="loop-stamp" id="loopStamp">距家 80 m</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 · ARRIVAL -->
+    <section class="dark-sequence arrival" id="arrival" data-bg="#030605" data-ink="#CDD7CE" data-accent="#C23D30" data-brand="#7D9989" data-dread="1">
+      <div class="sticky">
+        <div class="arrival-inner">
+          <div class="arrival-top"><span>抵达确认</span><span class="mono">临江路 17 号 · 03:44</span></div>
+          <div class="arrival-copy" id="arrivalCopy">
+            <span class="eyebrow">行程结束</span>
+            <h2 id="arrivalHeadline">你已到达。</h2>
+            <p id="arrivalSub">请带好随身物品，确认后排没有落下东西。</p>
+            <div class="home-status" aria-label="到家状态">
+              <div class="home-row"><span>单元门</span><b class="ok">已开启</b></div>
+              <div class="home-row"><span>客厅灯</span><b>亮着</b></div>
+              <div class="home-row"><span>家里</span><b>1 人</b></div>
+              <div class="home-row home-row-behind" id="behindRow"><span>身后</span><b id="behindValue">—</b></div>
+            </div>
+            <div class="arrival-actions">
+              <button class="btn btn-danger" id="goUp" type="button">推开门</button>
+              <button class="btn btn-dark-quiet" id="stayBtn" type="button">再绕一会儿</button>
+            </div>
+          </div>
+          <div class="arrival-end" id="arrivalEnd">
+            <span class="end-kicker">归途 · 行程完成</span>
+            <h2>别回头<span class="red-dot">。</span></h2>
+            <p>后座乘客已下车。<br>现在，屋里只有你一个人。</p>
+            <p class="end-whisper">你确定吗？</p>
+            <div class="end-actions">
+              <button class="btn btn-danger" id="replayBtn" type="button">再坐一次</button>
+              <button class="btn btn-dark-quiet" id="homeBtn" type="button">回到首页</button>
+            </div>
+          </div>
+          <div class="arrival-foot"><span class="scroll-hint">继续向下 · 完成最后一步</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-bg="#030605" data-ink="#8E9E93" data-accent="#B93B2F" data-brand="#617F70" data-dread="1">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#1A2C23"/><path d="M12 29V18a8 8 0 0 1 8-8h4" fill="none" stroke="#D8B350" stroke-width="4" stroke-linecap="round"/><path d="m20 6 7 4.5-7 4.5" fill="none" stroke="#D8B350" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="30" r="3" fill="#030605"/></svg>
+        <span>归途 NIGHTLINE</span>
+      </div>
+      <p>夜里的事，交给它。</p>
+      <p class="footer-small">这是一个虚构的互动恐怖作品。所有路线、数据和乘客都是编的。含突发惊吓与闪烁画面，可按 Esc 退出；请放心开灯。</p>
+      <button class="footer-link" id="footerTop" type="button">重新出发 ↑</button>
+    </div>
+  </footer>
+
+  <!-- jump scare -->
+  <div class="scare" id="scare" role="dialog" aria-modal="true" aria-label="惊吓画面" aria-hidden="true">
+    <svg viewBox="-200 0 1400 1100" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <defs>
+        <radialGradient id="scareBg" cx="50%" cy="46%" r="68%">
+          <stop offset="0" stop-color="#444B42"/>
+          <stop offset=".58" stop-color="#0C110D"/>
+          <stop offset="1" stop-color="#000"/>
+        </radialGradient>
+        <radialGradient id="scareSkin" cx="48%" cy="32%" r="72%">
+          <stop offset="0" stop-color="#ECE5CE"/>
+          <stop offset=".46" stop-color="#B9BAA5"/>
+          <stop offset=".82" stop-color="#646C60"/>
+          <stop offset="1" stop-color="#1C241D"/>
+        </radialGradient>
+        <linearGradient id="scareCap" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#18251E"/>
+          <stop offset="1" stop-color="#040806"/>
+        </linearGradient>
+        <linearGradient id="scareTeeth" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#DDD4B8"/>
+          <stop offset="1" stop-color="#8F8B76"/>
+        </linearGradient>
+        <radialGradient id="scareCheek" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#1A211A" stop-opacity=".62"/>
+          <stop offset="1" stop-color="#1A211A" stop-opacity="0"/>
+        </radialGradient>
+        <clipPath id="mouthClip">
+          <path d="M284 744C382 820 624 824 726 730 714 860 636 936 508 938 386 938 300 854 284 744Z"/>
+        </clipPath>
+        <filter id="scareWarp" x="-15%" y="-15%" width="130%" height="130%">
+          <feTurbulence type="fractalNoise" baseFrequency=".012 .018" numOctaves="2" seed="17" result="warp"/>
+          <feDisplacementMap in="SourceGraphic" in2="warp" scale="11" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+      </defs>
+      <!-- neck & shoulders -->
+      <path d="M20 1100C140 1000 292 915 402 902 574 978 721 941 834 929 973 970 1080 1024 1180 1100Z" fill="#050806"/>
+      <path d="M330 920Q500 1000 672 908L810 1100H192Z" fill="#0A0F0B"/>
+      <g filter="url(#scareWarp)">
+      <!-- head -->
+      <path d="M228 472C222 310 308 194 488 190 662 188 762 304 764 482 766 656 704 844 562 952 531 976 472 976 442 950 304 844 228 654 228 472Z" fill="url(#scareSkin)"/>
+      <!-- cheek hollows -->
+      <ellipse cx="320" cy="675" rx="96" ry="146" fill="url(#scareCheek)"/>
+      <ellipse cx="692" cy="670" rx="92" ry="146" fill="url(#scareCheek)"/>
+      <!-- ear hints -->
+      <path d="M230 500q-34 36-14 92 18 30 34-10zM764 500q34 36 14 92-18 30-34-10z" fill="#616B5E"/>
+      <!-- forehead wrinkles -->
+      <g fill="none" stroke="#3D473C" stroke-linecap="round" opacity=".45">
+        <path d="M370 450q120-28 242-2" stroke-width="5"/>
+        <path d="M390 470q104-22 204-3" stroke-width="3.5"/>
+        <path d="M409 422q92-18 178-2" stroke-width="3"/>
+      </g>
+      <!-- eye sockets -->
+      <path d="M297 512C318 446 426 434 462 510 476 568 430 632 364 634 312 628 286 570 297 512Z" fill="#050806"/>
+      <path d="M703 512C682 446 574 434 538 510 524 568 570 632 636 634 688 628 714 570 703 512Z" fill="#050806"/>
+      <path d="M317 631Q300 684 318 738 337 697 350 638Z" fill="#060A08" opacity=".64"/>
+      <path d="M693 629Q711 675 692 736 674 697 665 637Z" fill="#060A08" opacity=".58"/>
+      <circle cx="365" cy="547" r="4.3" fill="#F4EED9"/>
+      <circle cx="630" cy="545" r="5.6" fill="#F4EED9"/>
+      <circle cx="367" cy="548" r="1.8" fill="#050806"/>
+      <circle cx="629" cy="546" r="2.3" fill="#050806"/>
+      <!-- under-eye creases -->
+      <g fill="none" stroke="#343E34" stroke-width="4" stroke-linecap="round" opacity=".42">
+        <path d="M332 666q42 16 84-4M674 664q-42 18-84-3"/>
+      </g>
+      <!-- nose -->
+      <path d="M500 588C486 642 470 686 450 706 468 728 492 730 504 714 522 728 552 718 560 696 542 670 522 632 500 588Z" fill="#28322A" opacity=".4"/>
+      <ellipse cx="475" cy="711" rx="15" ry="9" fill="#080C09" transform="rotate(18 475 711)"/>
+      <ellipse cx="537" cy="707" rx="16" ry="10" fill="#080C09" transform="rotate(-18 537 707)"/>
+      <path d="M500 604V695" fill="none" stroke="#D2CDB6" stroke-width="4" stroke-linecap="round" opacity=".22"/>
+      <!-- cracks -->
+      <g fill="none" stroke="#2B332B" stroke-width="3" stroke-linecap="round" opacity=".55">
+        <path d="m288 590 32 24 8 32M712 574l-28 22-8 30M452 836l-20 22 6 20M616 800l22 26-4 24M398 416l20 16-2 20"/>
+      </g>
+      <!-- mouth -->
+      <path d="M276 738C380 818 624 824 734 724 724 862 638 940 508 942 384 942 292 854 276 738Z" fill="#070908" stroke="#5D302A" stroke-width="8"/>
+      <g clip-path="url(#mouthClip)">
+        <path d="M286 748C382 823 624 827 730 731L704 818C600 874 406 866 312 817Z" fill="url(#scareTeeth)"/>
+        <path d="M334 892C432 922 584 920 686 876L668 934C576 960 430 956 356 932Z" fill="url(#scareTeeth)" opacity=".72"/>
+        <g stroke="#25261F" stroke-width="8" opacity=".8">
+          <path d="M342 764 330 842M386 784 379 852M430 800 426 860M475 810 473 866M521 812 522 866M567 808 571 862M613 797 621 854M657 778 670 842M699 758 713 817"/>
+          <path d="M394 900 388 950M440 912 438 952M484 918 485 954M528 918 532 954M572 913 580 950M616 902 628 944M658 886 672 930"/>
+        </g>
+        <path d="M388 742v188M612 734v196" stroke="#4E1F1D" stroke-width="11" opacity=".5"/>
+        <path d="M442 798l8 34-7 26M564 801l-7 34 8 24" fill="none" stroke="#34362D" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+      </g>
+      <!-- driver cap -->
+      <path d="M218 402C228 252 322 114 478 88 644 84 744 224 766 400 650 326 386 322 218 402Z" fill="url(#scareCap)" stroke="#33453A" stroke-width="4"/>
+      <path d="M206 398C346 326 652 326 796 396 834 420 808 460 756 456 602 404 392 406 242 460 188 462 168 426 206 398Z" fill="#080D0A" stroke="#27382E" stroke-width="4"/>
+      <path d="M250 380C360 328 632 328 740 378" fill="none" stroke="#4B5B4B" stroke-width="3" opacity=".45"/>
+      <!-- cap badge -->
+      <g transform="translate(500 236) rotate(-3)">
+        <circle r="40" fill="#0F1914" stroke="#D1AD4A" stroke-width="3"/>
+        <path d="M-18 12V-2a18 18 0 0 1 18-18v32" fill="none" stroke="#D1AD4A" stroke-width="6" stroke-linecap="round"/>
+        <path d="m0-26 16 9-16 9" fill="none" stroke="#D1AD4A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <!-- rim light -->
+      <path d="M276 520C286 678 356 850 474 946" fill="none" stroke="#DDD7C1" stroke-width="7" opacity=".14"/>
+      </g>
+    </svg>
+    <div class="scare-grain" aria-hidden="true"></div>
+    <div class="scare-flash" aria-hidden="true"></div>
+    <button class="scare-skip" id="scareSkip" type="button">闭上眼 <kbd>Esc</kbd></button>
+  </div>
+
+</body>
+</html>

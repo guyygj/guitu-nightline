@@ -1,0 +1,26 @@
+{
+  "ok": true,
+  "checks": [
+    "PASS  desktop loads fonts, title and hero without console errors",
+    "PASS  hero route selector updates route, ETA, destination and pressed state",
+    "PASS  tonight seat picker remembers a seat and changes the warning copy",
+    "PASS  three cabin cameras switch by click and arrow/Home/End keys with live copy",
+    "PASS  night radio starts a running Web Audio context, stops it and toggles on again",
+    "PASS  numbers count to 2,412,096; FAQ opens; screen note reads the real viewport",
+    "PASS  plan CTA shows its feedback toast and carries the visitor to trip replay",
+    "PASS  scroll-driven trip replay changes prompt, distance, clock, notes and exposes every log line",
+    "PASS  loop map cycles through laps and lands on the arrived state",
+    "PASS  arrival reveals the behind-you row, triggers the jumpscare once and resolves to the ending",
+    "PASS  replay resets the trip to the top without accidentally retriggering the scare",
+    "PASS  the on-screen door button triggers the scare and Escape resolves it accessibly",
+    "PASS  mobile hero fits 390px with route selector still interactive",
+    "PASS  mobile tonight seat picker and rear cabin camera fit within the viewport",
+    "PASS  mobile replay section fits its sticky screen and the radio is tappable",
+    "PASS  mobile loop copy and map fit together on the sticky screen",
+    "PASS  mobile arrival fits, scare can be skipped by tap and the ending resets cleanly",
+    "PASS  1366×768 laptop viewport fits hero, replay, loop and arrival without clipping",
+    "PASS  prefers-reduced-motion swaps the lunge for a fade and still completes the trip"
+  ],
+  "issues": [],
+  "at": "2026-12-17T11:30:51.837Z"
+}
